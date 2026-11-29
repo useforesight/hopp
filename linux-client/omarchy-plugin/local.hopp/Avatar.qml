@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Initials in a circle, coloured from the theme accent rotated by name, matching
 // the colours the client's windows use for the same person.
@@ -16,10 +17,10 @@ Rectangle {
         let hash = 0;
         for (let i = 0; i < name.length; i++)
             hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-        let hue = (Color.accent.hslHue + offsets[hash % offsets.length]) % 1;
+        let hue = (Commons.Color.accent.hslHue + offsets[hash % offsets.length]) % 1;
         if (hue < 0.04 || hue > 0.93)
             hue = (hue + 0.12) % 1;
-        return Qt.hsla(hue, Color.accent.hslSaturation, Color.accent.hslLightness, 1);
+        return Qt.hsla(hue, Commons.Color.accent.hslSaturation, Commons.Color.accent.hslLightness, 1);
     }
     implicitWidth: size
     implicitHeight: size
@@ -41,8 +42,8 @@ Rectangle {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: -1
-        color: !root.online ? Qt.darker(Color.popups.text, 1.8) : root.status === "dnd" ? Color.urgent : root.status === "away" ? Qt.hsla(0.11, 0.65, 0.55, 1) : Color.accent
+        color: !root.online ? Qt.darker(Commons.Color.popups.text, 1.8) : root.status === "dnd" ? Commons.Color.urgent : root.status === "away" ? Qt.hsla(0.11, 0.65, 0.55, 1) : Commons.Color.accent
         border.width: 2
-        border.color: Color.popups.background
+        border.color: Commons.Color.popups.background
     }
 }

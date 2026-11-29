@@ -5,6 +5,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 
 // Hopp in the Omarchy bar: the mark when idle, a live call pill during a call, and a
@@ -127,7 +128,7 @@ Ui.Panel {
                     width: Style.space(7)
                     height: width
                     radius: width / 2
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                 }
                 // Capture: solid while you capture, faint while someone else does.
                 Row {
@@ -143,7 +144,7 @@ Ui.Panel {
                             width: 2
                             height: Style.space(10) * modelData
                             radius: 1
-                            color: Color.accent
+                            color: Commons.Color.accent
                         }
                     }
                 }
@@ -157,7 +158,7 @@ Ui.Panel {
                             name: modelData.name
                             size: Style.space(16)
                             border.width: 1
-                            border.color: Color.bar.background
+                            border.color: Commons.Color.bar.background
                         }
                     }
                 }
@@ -172,7 +173,7 @@ Ui.Panel {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: app.inCall && app.call.microphone ? "󰍬" : "󰍭"
-                    color: app.inCall && app.call.microphone ? app.barForeground : Color.urgent
+                    color: app.inCall && app.call.microphone ? app.barForeground : Commons.Color.urgent
                     font.family: Style.font.family
                     font.pixelSize: Style.font.body
                 }
@@ -209,7 +210,7 @@ Ui.Panel {
                     title: "Hopp"
                     meta: app.service.stopped ? "Not running" : !app.service.online ? "Starting Hopp…" : !app.service.signedIn ? "Not signed in" : app.service.ringing ? "Incoming call" : app.inCall ? (app.call.connected ? "In a call · " + app.service.elapsed : "Connecting…") : app.service.teammates.filter(p => p.online && !p.status).length + " available"
                     iconComponent: HoppMark {
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                     }
                     trailingControl: Row {
                         spacing: Style.spacing.xs
@@ -217,7 +218,7 @@ Ui.Panel {
                             iconText: "󰖯"
                             tooltipText: "Open the Hopp window"
                             focusable: true
-                            foreground: Color.popups.text
+                            foreground: Commons.Color.popups.text
                             onClicked: {
                                 app.send("open");
                                 app.close();
@@ -227,7 +228,7 @@ Ui.Panel {
                             iconText: "󰒓"
                             tooltipText: "Settings"
                             focusable: true
-                            foreground: Color.popups.text
+                            foreground: Commons.Color.popups.text
                             onClicked: {
                                 app.send("settings");
                                 app.close();
@@ -238,8 +239,8 @@ Ui.Panel {
                             iconText: "󰐥"
                             tooltipText: app.inCall ? "Leave the call and quit Hopp" : "Quit Hopp"
                             focusable: true
-                            foreground: Color.popups.text
-                            hoverColor: Color.urgent
+                            foreground: Commons.Color.popups.text
+                            hoverColor: Commons.Color.urgent
                             onClicked: {
                                 app.send("quit");
                                 app.close();
@@ -274,7 +275,7 @@ Ui.Panel {
                     Text {
                         Layout.fillWidth: true
                         text: app.service.stopped ? "Hopp isn't running." : !app.service.online ? "Hopp is starting in the background. It'll appear here in a moment." : "Sign in to see your team, share screens and pair."
-                        color: Qt.darker(Color.popups.text, 1.3)
+                        color: Qt.darker(Commons.Color.popups.text, 1.3)
                         font.family: Style.font.family
                         font.pixelSize: Style.font.body
                         wrapMode: Text.WordWrap
@@ -304,8 +305,8 @@ Ui.Panel {
                     Layout.fillWidth: true
                     implicitHeight: ringingRow.implicitHeight + Style.spacing.xxl * 2
                     radius: Style.cornerRadius
-                    color: Util.alpha(Color.accent, 0.08)
-                    borderSpec: Border.controlSpec("selected", Color.popups.text, Color.accent)
+                    color: Util.alpha(Commons.Color.accent, 0.08)
+                    borderSpec: Border.controlSpec("selected", Commons.Color.popups.text, Commons.Color.accent)
                     RowLayout {
                         id: ringingRow
                         anchors.fill: parent
@@ -320,7 +321,7 @@ Ui.Panel {
                             textFormat: Text.PlainText
                             text: app.service.ringing ? (app.service.ringing.kind === "invite" ? app.service.ringing.name + " invited you" : app.service.ringing.name + " wants to pair") : app.service.dialing ? "Calling " + app.service.dialing.name + "…" : ""
                             elide: Text.ElideRight
-                            color: Color.popups.text
+                            color: Commons.Color.popups.text
                             font.family: Style.font.family
                             font.pixelSize: Style.font.body
                             font.weight: Font.DemiBold
@@ -346,8 +347,8 @@ Ui.Panel {
                         Layout.fillWidth: true
                         implicitHeight: missedRow.implicitHeight + Style.spacing.xxl * 2
                         radius: Style.cornerRadius
-                        color: Util.alpha(Color.urgent, 0.08)
-                        borderSpec: Border.controlSpec("selected", Color.popups.text, Color.urgent)
+                        color: Util.alpha(Commons.Color.urgent, 0.08)
+                        borderSpec: Border.controlSpec("selected", Commons.Color.popups.text, Commons.Color.urgent)
                         RowLayout {
                             id: missedRow
                             anchors.fill: parent
@@ -365,7 +366,7 @@ Ui.Panel {
                                     textFormat: Text.PlainText
                                     text: modelData.name
                                     elide: Text.ElideRight
-                                    color: Color.popups.text
+                                    color: Commons.Color.popups.text
                                     font.family: Style.font.family
                                     font.pixelSize: Style.font.body
                                     font.weight: Font.DemiBold
@@ -375,7 +376,7 @@ Ui.Panel {
                                     textFormat: Text.PlainText
                                     text: modelData.label
                                     elide: Text.ElideRight
-                                    color: Color.urgent
+                                    color: Commons.Color.urgent
                                     font.family: Style.font.family
                                     font.pixelSize: Style.font.body
                                 }
@@ -400,8 +401,8 @@ Ui.Panel {
                     Layout.fillWidth: true
                     implicitHeight: callColumn.implicitHeight + Style.spacing.xxl * 2
                     radius: Style.cornerRadius
-                    color: Util.alpha(Color.accent, 0.06)
-                    borderSpec: Border.controlSpec("selected", Color.popups.text, Color.accent)
+                    color: Util.alpha(Commons.Color.accent, 0.06)
+                    borderSpec: Border.controlSpec("selected", Commons.Color.popups.text, Commons.Color.accent)
                     ColumnLayout {
                         id: callColumn
                         anchors.fill: parent
@@ -421,7 +422,7 @@ Ui.Panel {
                                         name: modelData.name
                                         size: Style.space(26)
                                         border.width: 1
-                                        border.color: Color.popups.background
+                                        border.color: Commons.Color.popups.background
                                     }
                                 }
                             }
@@ -433,7 +434,7 @@ Ui.Panel {
                                     textFormat: Text.PlainText
                                     text: app.inCall ? app.call.room : ""
                                     elide: Text.ElideRight
-                                    color: Color.popups.text
+                                    color: Commons.Color.popups.text
                                     font.family: Style.font.family
                                     font.pixelSize: Style.font.body
                                     font.weight: Font.DemiBold
@@ -443,14 +444,14 @@ Ui.Panel {
                                     textFormat: Text.PlainText
                                     text: app.withText
                                     elide: Text.ElideRight
-                                    color: Qt.darker(Color.popups.text, 1.5)
+                                    color: Qt.darker(Commons.Color.popups.text, 1.5)
                                     font.family: Style.font.family
                                     font.pixelSize: Style.font.caption
                                 }
                             }
                             Text {
                                 text: app.service.elapsed
-                                color: Qt.darker(Color.popups.text, 1.4)
+                                color: Qt.darker(Commons.Color.popups.text, 1.4)
                                 font.family: Style.font.family
                                 font.pixelSize: Style.font.caption
                                 font.features: { "tnum": 1 }
@@ -463,14 +464,14 @@ Ui.Panel {
                             spacing: Style.spacing.sm
                             StatusLine {
                                 visible: app.inCall && app.call.selecting ? true : false
-                                dot: Color.accent
+                                dot: Commons.Color.accent
                                 text: "Pick a screen or window in the system chooser"
                                 action: "Cancel"
                                 onActivated: app.send("share")
                             }
                             StatusLine {
                                 visible: app.inCall && app.call.sharing ? true : false
-                                dot: Color.urgent
+                                dot: Commons.Color.urgent
                                 text: "You're sharing your screen"
                                 action: "Draw"
                                 actionHint: "Draw on your own screen · Super Alt D"
@@ -481,7 +482,7 @@ Ui.Panel {
                             }
                             StatusLine {
                                 visible: app.inCall && app.call.viewing ? true : false
-                                dot: Color.accent
+                                dot: Commons.Color.accent
                                 text: app.inCall && app.call.viewing ? "Viewing " + app.call.viewing.split(" ")[0] + "'s screen" + (app.call.controlling ? " · you have control" : "") : ""
                                 action: "Show"
                                 actionHint: "Show the shared screen"
@@ -490,7 +491,7 @@ Ui.Panel {
                             StatusLine {
                                 visible: app.inCall
                                 live: app.capturing
-                                dot: app.othersCapturing ? Color.accent : Color.muted
+                                dot: app.othersCapturing ? Commons.Color.accent : Commons.Color.muted
                                 text: app.captureText
                                 action: app.capturing ? "Transcript" : "Capture"
                                 actionHint: app.capturing ? "The live transcript, with drawings and screens" : "Transcribe this call to this computer · Super Alt C"
@@ -549,8 +550,8 @@ Ui.Panel {
                                 tooltipText: "Leave the call"
                                 focusable: true
                                 bordered: true
-                                foreground: Color.urgent
-                                accent: Color.urgent
+                                foreground: Commons.Color.urgent
+                                accent: Commons.Color.urgent
                                 fontFamily: Style.font.family
                                 fontSize: Style.font.bodySmall
                                 onClicked: app.send("leave")
@@ -591,14 +592,14 @@ Ui.Panel {
                     Layout.fillWidth: true
                     Ui.PanelSectionHeader {
                         text: "Teammates"
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                     }
                     Item {
                         Layout.fillWidth: true
                     }
                     Text {
                         text: app.people.filter(p => p.online && !p.status).length + " available"
-                        color: Qt.darker(Color.popups.text, 1.4)
+                        color: Qt.darker(Commons.Color.popups.text, 1.4)
                         font.family: Style.font.family
                         font.pixelSize: Style.font.caption
                     }
@@ -626,7 +627,7 @@ Ui.Panel {
                         anchors.centerIn: parent
                         visible: app.people.length === 0
                         text: search.text ? "No teammates match" : "Invite your team to Hopp to pair here"
-                        color: Qt.darker(Color.popups.text, 1.4)
+                        color: Qt.darker(Commons.Color.popups.text, 1.4)
                         font.family: Style.font.family
                         font.pixelSize: Style.font.body
                     }
@@ -635,7 +636,7 @@ Ui.Panel {
                 Ui.PanelSectionHeader {
                     visible: app.service.signedIn && app.service.rooms.length > 0
                     text: "Rooms"
-                    foreground: Color.popups.text
+                    foreground: Commons.Color.popups.text
                 }
                 Column {
                     visible: app.service.signedIn
@@ -657,7 +658,7 @@ Ui.Panel {
                     Layout.fillWidth: true
                     text: app.service.message
                     textFormat: Text.PlainText
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     font.family: Style.font.family
                     font.pixelSize: Style.font.bodySmall
                     wrapMode: Text.WordWrap
@@ -669,7 +670,7 @@ Ui.Panel {
                     Text {
                         visible: app.service.signedIn
                         text: app.inCall ? "Super Alt C capture · Super H peek" : "↑↓ choose · ⏎ pair"
-                        color: Qt.darker(Color.popups.text, 1.6)
+                        color: Qt.darker(Commons.Color.popups.text, 1.6)
                         font.family: Style.font.family
                         font.pixelSize: Style.font.caption
                     }
@@ -678,7 +679,7 @@ Ui.Panel {
                     }
                     Text {
                         text: "Esc to close"
-                        color: Qt.darker(Color.popups.text, 1.6)
+                        color: Qt.darker(Commons.Color.popups.text, 1.6)
                         font.family: Style.font.family
                         font.pixelSize: Style.font.caption
                     }
@@ -690,7 +691,7 @@ Ui.Panel {
     // One thing happening in the call, with what you can do about it.
     component StatusLine: RowLayout {
         id: line
-        property color dot: Color.muted
+        property color dot: Commons.Color.muted
         property bool live: false
         property string text: ""
         property string action: ""
@@ -724,7 +725,7 @@ Ui.Panel {
                         width: 2
                         height: Style.space(10) * modelData
                         radius: 1
-                        color: Color.accent
+                        color: Commons.Color.accent
                         SequentialAnimation on height {
                             running: line.live && line.visible
                             loops: Animation.Infinite
@@ -751,7 +752,7 @@ Ui.Panel {
             textFormat: Text.PlainText
             text: line.text
             elide: Text.ElideRight
-            color: Qt.darker(Color.popups.text, 1.2)
+            color: Qt.darker(Commons.Color.popups.text, 1.2)
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
         }
@@ -768,8 +769,8 @@ Ui.Panel {
         property bool warn: false
         focusable: true
         bordered: true
-        foreground: warn ? Color.urgent : Color.popups.text
-        accent: warn ? Color.urgent : Color.accent
+        foreground: warn ? Commons.Color.urgent : Commons.Color.popups.text
+        accent: warn ? Commons.Color.urgent : Commons.Color.accent
         iconSize: Style.font.icon
         horizontalPadding: Style.spacing.md
         verticalPadding: Style.spacing.sm

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Ui as Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // A teammate: avatar with presence, name, where they are, and Pair on hover.
 Ui.BorderSurface {
@@ -14,8 +15,8 @@ Ui.BorderSurface {
     implicitHeight: Style.space(44)
     height: implicitHeight
     radius: Style.cornerRadius
-    color: hover.hovered || current ? Style.hoverFillFor(Color.popups.text, Color.accent) : "transparent"
-    borderSpec: hover.hovered || current ? Border.controlSpec("hover-cursor", Color.popups.text, Color.accent) : Border.none()
+    color: hover.hovered || current ? Style.hoverFillFor(Commons.Color.popups.text, Commons.Color.accent) : "transparent"
+    borderSpec: hover.hovered || current ? Border.controlSpec("hover-cursor", Commons.Color.popups.text, Commons.Color.accent) : Border.none()
     HoverHandler {
         id: hover
     }
@@ -38,7 +39,7 @@ Ui.BorderSurface {
                 textFormat: Text.PlainText
                 text: root.person.name
                 elide: Text.ElideRight
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
             }
@@ -47,7 +48,7 @@ Ui.BorderSurface {
                 textFormat: Text.PlainText
                 text: root.person.room ? "In " + root.person.room : root.person.with ? "In a call with " + root.person.with : !root.person.online ? "Offline" : root.person.status === "dnd" ? "Do not disturb" : root.person.status === "away" ? "Away" : "Available"
                 elide: Text.ElideRight
-                color: Qt.darker(Color.popups.text, 1.5)
+                color: Qt.darker(Commons.Color.popups.text, 1.5)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
             }

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui as Ui
 import qs.Commons
+import qs.Commons as Commons
 
 Ui.Button {
     id: root
@@ -10,8 +11,8 @@ Ui.Button {
     focusable: true
     selected: primary
     tooltipText: hint
-    foreground: destructive ? Color.urgent : Color.popups.text
-    accent: destructive ? Color.urgent : Color.accent
+    foreground: destructive ? Commons.Color.urgent : Commons.Color.popups.text
+    accent: destructive ? Commons.Color.urgent : Commons.Color.accent
     fontFamily: Style.font.family
     fontSize: Style.font.bodySmall
     horizontalPadding: Style.spacing.controlPaddingX

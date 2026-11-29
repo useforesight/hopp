@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Ui as Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // A room: who's in it, and Join on hover.
 Ui.BorderSurface {
@@ -11,8 +12,8 @@ Ui.BorderSurface {
     implicitHeight: Style.space(40)
     height: implicitHeight
     radius: Style.cornerRadius
-    color: hover.hovered ? Style.hoverFillFor(Color.popups.text, Color.accent) : "transparent"
-    borderSpec: hover.hovered ? Border.controlSpec("hover-cursor", Color.popups.text, Color.accent) : Border.none()
+    color: hover.hovered ? Style.hoverFillFor(Commons.Color.popups.text, Commons.Color.accent) : "transparent"
+    borderSpec: hover.hovered ? Border.controlSpec("hover-cursor", Commons.Color.popups.text, Commons.Color.accent) : Border.none()
     HoverHandler {
         id: hover
     }
@@ -23,7 +24,7 @@ Ui.BorderSurface {
         spacing: Style.spacing.rowGap
         Text {
             text: "#"
-            color: Qt.darker(Color.popups.text, 1.4)
+            color: Qt.darker(Commons.Color.popups.text, 1.4)
             font.family: Style.font.family
             font.pixelSize: Style.font.title
             Layout.preferredWidth: Style.space(28)
@@ -37,7 +38,7 @@ Ui.BorderSurface {
                 textFormat: Text.PlainText
                 text: root.room.name
                 elide: Text.ElideRight
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
             }
@@ -45,7 +46,7 @@ Ui.BorderSurface {
                 Layout.fillWidth: true
                 text: root.room.here ? "You're here" : root.room.members.length ? root.room.members.join(", ") : "Empty"
                 elide: Text.ElideRight
-                color: Qt.darker(Color.popups.text, 1.5)
+                color: Qt.darker(Commons.Color.popups.text, 1.5)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
             }

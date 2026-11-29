@@ -1,10 +1,11 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // The Hopp mark: a rounded square with a lowercase h, drawn in the bar's colour.
 Item {
     id: root
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property bool alert: false
     // Someone tried to call: a steady dot until you call back or dismiss it.
     property bool missed: false
@@ -35,7 +36,7 @@ Item {
         radius: width / 2
         anchors.right: parent.right
         anchors.top: parent.top
-        color: Color.urgent
+        color: Commons.Color.urgent
     }
     Rectangle {
         visible: root.alert
@@ -44,7 +45,7 @@ Item {
         radius: width / 2
         anchors.right: parent.right
         anchors.top: parent.top
-        color: Color.accent
+        color: Commons.Color.accent
         SequentialAnimation on opacity {
             running: root.alert
             loops: Animation.Infinite
